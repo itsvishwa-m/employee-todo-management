@@ -31,7 +31,7 @@ import AnalyticsView from "./components/AnalyticsView";
 import TaskModal from "./components/TaskModal";
 import { ToastContainer } from "./components/ui/Toast";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://employee-todo-backend.onrender.com";
 
 function DashboardSkeleton() {
   return (
@@ -89,7 +89,7 @@ function App() {
   const [activeTab, setActiveTab] = useState("tasks"); // "tasks" | "employees" | "analytics"
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
-  
+
   // Notification States (Simulated)
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState([
@@ -290,7 +290,7 @@ function App() {
         }
       );
       triggerRefresh();
-      
+
       // Add simulated activity log to notification bell
       const task = todos.find((t) => t._id === id);
       const taskTitle = task ? task.title : "Task";
@@ -402,7 +402,7 @@ function App() {
       ) : (
         /* Authenticated Panel Layout */
         <div className="flex w-full h-full relative overflow-hidden">
-          
+
           {/* Collapsible Mobile Sidebar Overlay */}
           {sidebarOpen && (
             <div
@@ -518,7 +518,7 @@ function App() {
                 <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 select-none">Appearance</span>
                 <ThemeToggle />
               </div>
-              
+
               <button
                 onClick={logout}
                 className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-colors duration-150 outline-none select-none"
@@ -531,10 +531,10 @@ function App() {
 
           {/* MAIN CONTAINER PANEL */}
           <main className="flex-1 min-w-0 flex flex-col h-screen relative bg-grid-pattern overflow-hidden">
-            
+
             {/* TOP BAR / NAVBAR HEADER */}
             <header className="sticky top-0 z-20 w-full glass border-b border-slate-200/40 dark:border-slate-800/40 px-6 py-3.5 flex items-center justify-between gap-4">
-              
+
               {/* Left Navbar: Mobile Hamburger and Title */}
               <div className="flex items-center gap-3 min-w-0">
                 <button
@@ -566,7 +566,7 @@ function App() {
 
               {/* Right Navbar: Actions, Notifications, Avatar */}
               <div className="flex items-center gap-2.5 shrink-0 select-none">
-                
+
                 {/* Mobile Search button placeholder */}
                 {activeTab === "tasks" && (
                   <div className="sm:hidden">
@@ -714,7 +714,7 @@ function App() {
 
             {/* MAIN PANEL VIEW CONTENT */}
             <div className="flex-1 p-6 space-y-6 overflow-y-auto">
-              
+
               {isLoading ? (
                 <DashboardSkeleton />
               ) : (
@@ -722,13 +722,13 @@ function App() {
                   {/* TAB: TASKS BOARD */}
                   {activeTab === "tasks" && (
                     <div className="space-y-6">
-                      
+
                       {/* Integrated Statistics Bar */}
                       <DashboardStats todos={todos} />
 
                       {/* Advanced Toolbar Filters */}
                       <div className="flex flex-col sm:flex-row gap-4 items-center justify-between glass border border-slate-200/50 dark:border-slate-800/50 rounded-2xl p-4 shadow-sm select-none">
-                        
+
                         {/* Summary Description */}
                         <div className="text-center sm:text-left">
                           <p className="font-bold text-sm text-slate-800 dark:text-slate-200 leading-none">
@@ -741,7 +741,7 @@ function App() {
 
                         {/* Interactive Filter Action Row */}
                         <div className="flex flex-wrap items-center justify-center gap-3">
-                          
+
                           {/* Priority Selector */}
                           <div className="flex items-center gap-1.5 bg-slate-100/50 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/80 rounded-xl px-2.5 py-1.5">
                             <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase">Priority:</span>
