@@ -4,9 +4,7 @@ const jwt = require("jsonwebtoken");
 
 exports.register = async (req, res) => {
   try {
-
     const { name, email, password, role } = req.body;
-
     const userExists = await User.findOne({ email });
 
     if (userExists) {
@@ -15,9 +13,7 @@ exports.register = async (req, res) => {
       });
     }
 
-    const hashedPassword =
-      await bcrypt.hash(password, 10);
-
+    const hashedPassword = await bcrypt.hash(password, 10);
     const user = await User.create({
       name,
       email,
@@ -26,7 +22,6 @@ exports.register = async (req, res) => {
     });
 
     res.status(201).json(user);
-
   } catch (error) {
     res.status(500).json(error);
   }
@@ -34,9 +29,7 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
   try {
-
     const { email, password } = req.body;
-
     const user = await User.findOne({ email });
 
     if (
@@ -62,10 +55,19 @@ exports.login = async (req, res) => {
 
     res.json({
       token,
-      role: user.role
+      role: user.role,
+      name: user.name
     });
-
   } catch (error) {
     res.status(500).json(error);
   }
 };
+
+exports.getEmployees = async (req, res) => {
+  try {
+    const employees = await User.find({ role: "employee" }).select("name email");
+    res.json(employees);
+  } catch (error) {
+    res.status(500).json(error);
+  }
+};
